@@ -8,7 +8,6 @@
     "types": ["node", "vite/client"],
     "strict": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "skipLibCheck": true,
     "noUnusedLocals": true,
@@ -19,5 +18,5 @@
       "@shared/*": ["./shared/*"]
     }
   },
-  "include": ["src", "server", "shared", "scripts", "vite.config.ts", "drizzle.config.ts"]
+  "include": ["src", "server", "shared", "scripts", "api", "vite.config.ts", "drizzle.config.ts"]
 }

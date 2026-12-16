@@ -20,6 +20,9 @@ export function applyVars(vars: Partial<ThemeVars>) {
   for (const [key, value] of Object.entries(vars)) {
     if (value) root.style.setProperty(key, value);
   }
+  if (vars["--color-canvas"]) {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", vars["--color-canvas"]);
+  }
 }
 
 /** Mirror the resolved theme into localStorage for the boot script. */
@@ -30,6 +33,19 @@ export function mirrorToStorage(vars: ThemeVars) {
   } catch {
     /* Private mode or storage full: the theme still applies for this session. */
   }
+}
+
+/** Live preview while editing: applies, but does not persist. */
+export function previewColors(colors: PaletteColors) {
+  const vars = resolveThemeVars(colors, { display: "x", body: "x", mono: "x" });
+  applyVars({
+    "--color-canvas": vars["--color-canvas"],
+    "--color-surface": vars["--color-surface"],
+    "--color-muted": vars["--color-muted"],
+    "--color-ink": vars["--color-ink"],
+    "--color-accent": vars["--color-accent"],
+    "--color-warm": vars["--color-warm"],
+  });
 }
 
 export function applyTheme(colors: PaletteColors, fonts: Typography["fonts"]) {
@@ -45,12 +61,4 @@ export function applyAppearanceState(state: AppearanceState) {
   const typography =
     state.typographies.find((t) => t.id === state.active.typographyId) ?? state.typographies[0];
   return applyTheme(palette.colors, typography.fonts);
-}
-
-export async function syncThemeFromServer(signal?: AbortSignal) {
-  const res = await fetch("/api/appearance", { signal, credentials: "same-origin" });
-  if (!res.ok) throw new Error(`Appearance request failed (${res.status})`);
-  const state = (await res.json()) as AppearanceState;
-  applyAppearanceState(state);
-  return state;
 }
