@@ -1,0 +1,15 @@
+/* ==================================================================
+ * Font token layer — independent of colour.
+ * Default pairing: "Editorial Soft"
+ *   display — Fraunces (soft optical axis, gentle italics)
+ *   body    — DM Sans
+ *   mono    — IBM Plex Mono (tabular numerals)
+ * The theme engine swaps these three variables on <html>.
+ * ================================================================== */
+@theme {
+  --font-*: initial;
+
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "DM Sans Variable", "DM Sans", ui-rounded, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}

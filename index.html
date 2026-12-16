@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#171719" />
+    <title>MoonTracker</title>
+    <!--
+      Zero-flash theme hydration.
+      Runs before any CSS paints: reads the last applied theme from
+      localStorage (mirrored from SQLite by src/theme/engine.ts) and sets
+      the colour + font variables on <html>. Values are strictly
+      validated so a tampered entry can never inject arbitrary CSS.
+    -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("moontracker:theme");
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (!data || data.v !== 1 || !data.vars) return;
+          var root = document.documentElement;
+          var hex = /^#[0-9A-Fa-f]{6}$/;
+          var stack = /^[A-Za-z0-9 ,'\-]{1,240}$/;
+          var colors = ["canvas", "surface", "muted", "ink", "accent", "warm"];
+          var fonts = ["display", "body", "mono"];
+          for (var i = 0; i < colors.length; i++) {
+            var c = data.vars["--color-" + colors[i]];
+            if (typeof c === "string" && hex.test(c)) root.style.setProperty("--color-" + colors[i], c);
+          }
+          for (var j = 0; j < fonts.length; j++) {
+            var f = data.vars["--font-" + fonts[j]];
+            if (typeof f === "string" && stack.test(f)) root.style.setProperty("--font-" + fonts[j], f);
+          }
+          var canvas = data.vars["--color-canvas"];
+          if (typeof canvas === "string" && hex.test(canvas)) {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", canvas);
+          }
+        } catch (e) {
+          /* Fall back to the default palette in CSS. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

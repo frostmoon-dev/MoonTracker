@@ -1,0 +1,19 @@
+/* ==================================================================
+ * Shape, depth and spacing tokens — soft geometry, plush depth.
+ * ================================================================== */
+@theme {
+  --radius-card: 16px;
+  --radius-modal: 18px;
+  --radius-soft: 12px;
+  --radius-pill: 9999px;
+
+  /* Ultra-soft, low-contrast diffused shadows, tinted by the canvas. */
+  --shadow-plush:
+    0 1px 0 0 color-mix(in srgb, var(--color-ink) 3%, transparent) inset,
+    0 12px 32px -18px color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  --shadow-lift:
+    0 1px 0 0 color-mix(in srgb, var(--color-ink) 4%, transparent) inset,
+    0 24px 60px -28px color-mix(in srgb, var(--color-canvas) 95%, transparent);
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,28 @@
+/* ==================================================================
+ * Colour token layer — "Midnight Stationery" (default palette)
+ * ------------------------------------------------------------------
+ * `--color-*: initial` removes every default Tailwind colour, so the
+ * only colour utilities that exist are the six below and the tints
+ * blended from them. The theme engine overrides the six base
+ * variables on <html>; every tint re-derives from them automatically.
+ * ================================================================== */
+@theme {
+  --color-*: initial;
+
+  --color-canvas: #171719;  /* Black Diamond — velvet canvas        */
+  --color-surface: #364958; /* Odyssey — twilight slate surfaces    */
+  --color-muted: #89a6b8;   /* Pewter Blue — whisper typography     */
+  --color-ink: #e8fdff;     /* Milky Quartz — pearl primary text    */
+  --color-accent: #e7cb9c;  /* Electrum — champagne candlelight     */
+  --color-warm: #745c4e;    /* Criollo Cacao — cocoa warmth         */
+
+  /* Derived tints: only ever blended from the six values above. */
+  --color-plush: color-mix(in srgb, var(--color-surface) 28%, var(--color-canvas));
+  --color-plush-hover: color-mix(in srgb, var(--color-surface) 45%, var(--color-canvas));
+  --color-sidebar: color-mix(in srgb, var(--color-surface) 18%, var(--color-canvas));
+  --color-hairline: color-mix(in srgb, var(--color-muted) 16%, transparent);
+  --color-hairline-accent: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-warm-soft: color-mix(in srgb, var(--color-warm) 35%, transparent);
+  --color-backdrop: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+}
