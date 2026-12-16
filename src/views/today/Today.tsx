@@ -127,7 +127,7 @@ function Anchors() {
         {doneToday.length > 0 && (
           <p className="mt-5 text-sm text-muted">
             <span className="font-display italic">Done today</span>
-            <span aria-hidden> — </span>
+            <span aria-hidden>: </span>
             {doneToday.map((t, i) => (
               <span key={t.id}>
                 {i > 0 && <span aria-hidden> · </span>}
