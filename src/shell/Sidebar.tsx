@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import {
   CalendarBlank,
   Code,
-  LockSimple,
   Moon,
   Plant,
   SunHorizon,
@@ -13,7 +12,6 @@ import {
 import { useNav, useOverlays, type View } from "../data/ui";
 import { useData } from "../data/store";
 import { silkySpring } from "../lib/motion";
-import { lock } from "../auth/session";
 
 const NAV: { view: View; label: string; icon: Icon }[] = [
   { view: "today", label: "Today", icon: SunHorizon },
@@ -93,14 +91,6 @@ export function Sidebar() {
           <Swatches size={17} weight="light" />
           Appearance
         </button>
-        <button
-          type="button"
-          onClick={() => lock()}
-          className="flex items-center gap-3 rounded-full px-3.5 py-2 text-[13px] text-muted transition-colors hover:text-ink"
-        >
-          <LockSimple size={17} weight="light" />
-          Lock
-        </button>
       </div>
     </nav>
   );
@@ -123,9 +113,6 @@ export function MobileNav() {
       })}
       <button type="button" onClick={() => setOverlay({ appearance: true })} aria-label="Appearance" className="grid size-10 place-items-center text-muted">
         <Swatches size={19} weight="light" />
-      </button>
-      <button type="button" onClick={() => lock()} aria-label="Lock" className="grid size-10 place-items-center text-muted">
-        <LockSimple size={19} weight="light" />
       </button>
     </nav>
   );

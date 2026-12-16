@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CaretDown, NotePencil, Plus, Trash, X } from "@phosphor-icons/react";
-import { useData } from "../data/store";
+import { isDoneToday, useData } from "../data/store";
 import type { Note, Task } from "../data/types";
 import { Checkbox } from "../components/Checkbox";
 import { AddInput, AutoInput, AutoTextarea } from "../components/AutoText";
@@ -9,6 +9,7 @@ import { Segmented } from "../components/Segmented";
 import { EmptyNote, ViewHeader } from "../components/ViewHeader";
 import { fadeUp, gentleEase, listItem } from "../lib/motion";
 import { fmtAgo, localDay } from "../lib/time";
+import { useNow } from "../lib/useNow";
 
 export function Life() {
   return (
@@ -33,7 +34,8 @@ function Routines() {
   const routines = useData((s) => s.routines);
   const { toggleRoutine, createRoutine, deleteRoutine } = useData.getState();
   const [editing, setEditing] = useState(false);
-  const done = routines.filter((r) => r.done).length;
+  useNow(60_000); // re-render after midnight so the checklist resets on its own
+  const done = routines.filter(isDoneToday).length;
 
   return (
     <section className="card">
@@ -52,8 +54,8 @@ function Routines() {
         <AnimatePresence initial={false}>
           {routines.map((r) => (
             <motion.li key={r.id} layout {...listItem} className="flex items-center gap-3.5 py-2.5">
-              <Checkbox checked={r.done} label={r.title} onChange={(v) => toggleRoutine(r.id, v)} />
-              <div className={`min-w-0 flex-1 transition-opacity duration-300 ${r.done ? "opacity-55" : ""}`}>
+              <Checkbox checked={isDoneToday(r)} label={r.title} onChange={(v) => toggleRoutine(r.id, v)} />
+              <div className={`min-w-0 flex-1 transition-opacity duration-300 ${isDoneToday(r) ? "opacity-55" : ""}`}>
                 <span className="block text-[15px]">{r.title}</span>
                 {r.hint && <span className="block text-xs text-muted">{r.hint}</span>}
               </div>

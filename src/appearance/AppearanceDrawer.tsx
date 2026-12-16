@@ -34,7 +34,6 @@ const SLOT_INFO: Record<ColorSlot, { name: string; role: string }> = {
 
 export function AppearanceDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>("palettes");
-  const state = useAppearance((s) => s.state);
 
   const close = () => {
     useAppearance.getState().restore(); // drop any unsaved live preview
@@ -56,9 +55,7 @@ export function AppearanceDrawer({ open, onClose }: { open: boolean; onClose: ()
           ]}
         />
       </div>
-      {!state ? (
-        <p className="text-sm text-muted">Loading…</p>
-      ) : (
+      {(
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={tab}
@@ -90,7 +87,7 @@ function Swatches({ colors, size = 14 }: { colors: PaletteColors; size?: number 
 }
 
 function PalettesTab() {
-  const state = useAppearance((s) => s.state)!;
+  const state = useAppearance((s) => s.state);
   const { activate, savePalette, deletePalette } = useAppearance.getState();
   const current = activePalette(state);
 
@@ -108,7 +105,10 @@ function PalettesTab() {
           />
         ))}
       </ul>
-      <PaletteEditor key={current.id} base={current} onSave={(name, colors) => savePalette(name, colors).then(() => toast(`Saved “${name}”`))} />
+      <PaletteEditor key={current.id} base={current} onSave={(name, colors) => {
+            savePalette(name, colors);
+            toast(`Saved “${name}”`);
+          }} />
     </div>
   );
 }
@@ -151,7 +151,7 @@ function PresetRow({
   );
 }
 
-function PaletteEditor({ base, onSave }: { base: StoredPalette; onSave: (name: string, colors: PaletteColors) => Promise<void> }) {
+function PaletteEditor({ base, onSave }: { base: StoredPalette; onSave: (name: string, colors: PaletteColors) => void }) {
   const [draft, setDraft] = useState<Record<ColorSlot, string>>({ ...base.colors });
   const [name, setName] = useState(base.builtin ? `${base.name} (custom)` : `${base.name} copy`);
   const parsed = paletteColorsSchema.safeParse(draft);
@@ -233,7 +233,7 @@ function PaletteEditor({ base, onSave }: { base: StoredPalette; onSave: (name: s
 /* ------------------------------------------------------------------ */
 
 function TypographyTab() {
-  const state = useAppearance((s) => s.state)!;
+  const state = useAppearance((s) => s.state);
   const { activate, saveTypography, deleteTypography } = useAppearance.getState();
   const current = activeTypography(state);
   const [fonts, setFonts] = useState({ display: "", body: "", mono: "" });
@@ -325,7 +325,7 @@ function download(doc: object, filename: string) {
 }
 
 function TransferTab() {
-  const state = useAppearance((s) => s.state)!;
+  const state = useAppearance((s) => s.state);
   const palette = activePalette(state);
   const typography = activeTypography(state);
 

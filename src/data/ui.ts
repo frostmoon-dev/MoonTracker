@@ -20,10 +20,6 @@ export const useNav = create<{ view: View; go: (v: View) => void }>((set) => ({
 
 window.addEventListener("hashchange", () => useNav.setState({ view: fromHash() }));
 
-/* ---------- Session ---------- */
-
-export const useSession = create<{ status: "checking" | "locked" | "unlocked" }>(() => ({ status: "checking" }));
-
 /* ---------- Overlays ---------- */
 
 type Overlays = { capture: boolean; appearance: boolean; meetingId: string | null };

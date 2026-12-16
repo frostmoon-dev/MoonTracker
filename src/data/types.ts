@@ -28,6 +28,7 @@ export type Task = {
   createdAt: string;
   updatedAt: string;
   steps: MicroStep[];
+  isSeed?: boolean;
 };
 
 export type TaskPatch = Partial<
@@ -52,6 +53,7 @@ export type Meeting = {
   prep: string | null;
   notes: string | null;
   actions: ActionItem[];
+  isSeed?: boolean;
 };
 
 export type MeetingPatch = Partial<Pick<Meeting, "title" | "link" | "prep" | "notes">> & {
@@ -59,8 +61,9 @@ export type MeetingPatch = Partial<Pick<Meeting, "title" | "link" | "prep" | "no
   endsAt?: number;
 };
 
-export type Routine = { id: string; title: string; hint: string | null; sortOrder: number; done: boolean };
+/** `lastDoneDay` is a local YYYY-MM-DD; a routine counts as done only on that day, so it resets each morning. */
+export type Routine = { id: string; title: string; hint: string | null; sortOrder: number; lastDoneDay: string | null; isSeed?: boolean };
 
-export type Note = { id: string; title: string; body: string; createdAt: string; updatedAt: string };
+export type Note = { id: string; title: string; body: string; createdAt: string; updatedAt: string; isSeed?: boolean };
 
 export const ANCHOR_CAP = 3;
