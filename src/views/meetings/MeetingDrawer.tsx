@@ -65,7 +65,7 @@ export function MeetingDrawer({ meetingId, onClose }: { meetingId: string | null
               }}
               aria-label="Start time"
             />
-            <span className="text-muted">–</span>
+            <span className="text-muted">to</span>
             <input
               type="time"
               className="field tabular w-auto py-1.5 text-[13px]"
@@ -103,7 +103,7 @@ export function MeetingDrawer({ meetingId, onClose }: { meetingId: string | null
             <AutoInput
               className="field flex-1"
               value={meeting.link}
-              placeholder="Join link (https://…)"
+              placeholder="Join link"
               onSave={(link) => updateMeeting(meeting.id, { link: link || null })}
               aria-label="Join link"
               type="url"
@@ -122,7 +122,7 @@ export function MeetingDrawer({ meetingId, onClose }: { meetingId: string | null
                 value={meeting.prep}
                 onSave={(prep) => updateMeeting(meeting.id, { prep })}
                 minRows={8}
-                placeholder="What do you want out of this? Questions to ask, points to raise."
+                placeholder="Questions to ask, points to raise"
                 aria-label="Prep and agenda"
               />
             </div>
@@ -132,7 +132,7 @@ export function MeetingDrawer({ meetingId, onClose }: { meetingId: string | null
                 value={meeting.notes}
                 onSave={(notes) => updateMeeting(meeting.id, { notes })}
                 minRows={8}
-                placeholder="Decisions, names, things you will forget by tonight."
+                placeholder="Decisions and names"
                 aria-label="Notes"
               />
             </div>

@@ -18,12 +18,12 @@ export function TaskDetail({ task, projects, layoutKey }: { task: Task; projects
         <AutoInput
           value={task.firstStep}
           onSave={(firstStep) => updateTask(task.id, { firstStep })}
-          placeholder="The smallest possible way to begin"
+          placeholder="First small step"
           aria-label="First 2-minute step"
         />
       </Field>
 
-      <Field label={`Micro-steps${task.steps.length ? ` · ${task.steps.filter((s) => s.done).length}/${task.steps.length}` : ""}`}>
+      <Field label={`Micro-steps${task.steps.length ? ` (${task.steps.filter((s) => s.done).length}/${task.steps.length})` : ""}`}>
         <ul className="flex flex-col">
           <AnimatePresence initial={false}>
             {task.steps.map((s) => (
@@ -51,7 +51,7 @@ export function TaskDetail({ task, projects, layoutKey }: { task: Task; projects
           value={task.leftOff}
           onSave={(leftOff) => updateTask(task.id, { leftOff })}
           minRows={2}
-          placeholder="Notes for future you: what you were trying, what to check next"
+          placeholder="What you were doing and what to check next"
           aria-label="Where I left off"
         />
       </Field>

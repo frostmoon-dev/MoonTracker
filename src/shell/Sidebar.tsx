@@ -81,7 +81,7 @@ export function Sidebar() {
         className="mt-6 flex items-center justify-between rounded-full border border-dashed border-hairline px-3.5 py-2 text-[13px] text-muted transition-colors hover:border-hairline-accent hover:text-ink"
       >
         Capture a thought
-        <kbd className="tabular text-[11px]">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+        <kbd className="tabular text-[11px]">{isMac ? "Cmd K" : "Ctrl K"}</kbd>
       </button>
 
       <div className="mt-auto flex flex-col gap-1">

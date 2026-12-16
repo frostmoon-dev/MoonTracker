@@ -101,14 +101,14 @@ export function WorkLog() {
         title="Work log"
         meta={
           <>
-            <span className="tabular">{visible.length}</span> tasks · <span className="tabular">{fmtH(total)}</span> hours · {period}
+            <span className="tabular">{visible.length}</span> tasks, <span className="tabular">{fmtH(total)}</span> hours, {period}
           </>
         }
         actions={
           <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
             <button type="button" className="pill pill-primary justify-center" onClick={onExport} disabled={busy}>
               <FileArrowDown size={16} weight="light" />
-              {busy ? "Building…" : "Export"}
+              {busy ? "Building..." : "Export"}
             </button>
             <button type="button" className="pill justify-center" onClick={onCopy}>
               <Copy size={16} weight="light" />
@@ -454,7 +454,7 @@ function DayList({
                       {e.result && <p className="mt-0.5 text-sm text-muted">{e.result}</p>}
                       <p className="mt-1.5 text-xs text-muted">
                         {e.requester}
-                        {e.dev && ` · #${e.dev}`}
+                        {e.dev && `, #${e.dev}`}
                       </p>
                     </div>
                     <span className={`tabular w-10 shrink-0 pt-px text-right ${e.hours ? "" : "text-accent"}`}>{fmtH(e.hours)}</span>
@@ -467,7 +467,7 @@ function DayList({
                         className="icon-btn"
                         aria-label="Delete task"
                         onClick={() => {
-                          if (!confirm(`Delete “${e.detail}”?`)) return;
+                          if (!confirm(`Delete "${e.detail}"?`)) return;
                           deleteEntry(e.id);
                           toast("Task deleted");
                         }}

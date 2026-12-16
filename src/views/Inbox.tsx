@@ -25,7 +25,7 @@ export function Inbox() {
         title="Inbox"
         meta={
           <>
-            <span className="tabular">{items.length}</span> unsorted <span aria-hidden>·</span> one tap sends each where it belongs
+            <span className="tabular">{items.length}</span> unsorted. Send each one to Today, Dev, Life or Meetings.
           </>
         }
       />

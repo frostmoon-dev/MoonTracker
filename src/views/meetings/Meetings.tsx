@@ -37,13 +37,13 @@ export function Meetings() {
   const rangeLabel =
     mode === "day"
       ? fmtLongDate(cursor)
-      : `${startOfWeek(cursor).toLocaleDateString(undefined, { month: "long", day: "numeric" })} – ${addDays(startOfWeek(cursor), 6).toLocaleDateString(undefined, { month: "long", day: "numeric" })}`;
+      : `${startOfWeek(cursor).toLocaleDateString(undefined, { month: "long", day: "numeric" })} to ${addDays(startOfWeek(cursor), 6).toLocaleDateString(undefined, { month: "long", day: "numeric" })}`;
 
   return (
     <>
       <ViewHeader
         title="Meetings"
-        meta="Your schedule, with prep and notes kept beside each meeting."
+        meta="Meetings with prep and notes."
         actions={
           <>
             <Segmented
@@ -143,7 +143,7 @@ function MeetingRow({ meeting: m, now, onOpen }: { meeting: Meeting; now: Date; 
       }`}
     >
       <span className="tabular min-w-[150px] shrink-0 whitespace-nowrap text-[13px] text-muted">
-        {fmtTime(start)} – {fmtTime(end)}
+        {fmtTime(start)} to {fmtTime(end)}
       </span>
       {live && <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-label="Happening now" />}
       <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left">

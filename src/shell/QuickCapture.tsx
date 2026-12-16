@@ -63,15 +63,15 @@ export function QuickCapture() {
                     save();
                   }
                 }}
-                placeholder="A thought, a bug, a reminder…"
+                placeholder="A thought, bug or reminder"
                 className="ghost-input py-2 text-lg placeholder:text-muted/70"
                 aria-label="Capture"
               />
             </div>
             <div className="hairline mx-4 my-1.5" />
             <p className="tabular flex justify-between px-4 pb-2 text-[11px] text-muted">
-              <span>Enter · save to Inbox</span>
-              <span>Esc · close</span>
+              <span>Enter to save to Inbox</span>
+              <span>Esc to close</span>
             </p>
           </motion.div>
         </div>

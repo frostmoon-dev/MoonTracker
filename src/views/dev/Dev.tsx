@@ -106,7 +106,7 @@ export function Dev() {
         />
         {mode === "list" && (
           <button type="button" className="pill pill-sm pill-quiet ml-auto" onClick={() => setShowDone((v) => !v)}>
-            {showDone ? "Hide done" : `Show done · ${visible.filter((t) => t.doneAt).length}`}
+            {showDone ? "Hide done" : `Show done (${visible.filter((t) => t.doneAt).length}`}
           </button>
         )}
       </motion.div>

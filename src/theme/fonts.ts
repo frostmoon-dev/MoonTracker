@@ -2,9 +2,9 @@
  * Every curated pairing is bundled locally: nothing is fetched from a
  * third-party CDN. Browsers only download a file once a family is used.
  *
- *   Editorial Soft — Fraunces · DM Sans · IBM Plex Mono
- *   Quiet Literary — Newsreader · Plus Jakarta Sans · JetBrains Mono
- *   Warm Atelier   — Cormorant Garamond · Nunito Sans · IBM Plex Mono
+ *   Editorial Soft: Fraunces, DM Sans, IBM Plex Mono
+ *   Quiet Literary: Newsreader, Plus Jakarta Sans, JetBrains Mono
+ *   Warm Atelier  : Cormorant Garamond, Nunito Sans, IBM Plex Mono
  */
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/fraunces/full-italic.css";

@@ -222,7 +222,7 @@ export const useData = create<State>()(
           if (!meeting || !item || item.taskId) return;
           const task = createTask({ title: item.text, area, status: "backlog", label: area === "life" ? "from meeting" : null });
           if (!task) return;
-          set({ tasks: get().tasks.map((t) => (t.id === task.id ? { ...t, notes: `From “${meeting.title}”` } : t)) });
+          set({ tasks: get().tasks.map((t) => (t.id === task.id ? { ...t, notes: `From ${meeting.title}` } : t)) });
           mapMeeting(meetingId, (m) => ({
             ...m,
             actions: m.actions.map((a) => (a.id === actionId ? { ...a, taskId: task.id, taskArea: area } : a)),

@@ -129,8 +129,8 @@ export function FocusTitle() {
   }, [taskId, task, stop]);
 
   useEffect(() => {
-    if (status === "running" && task) document.title = `${fmtCountdown(left)} · ${task.title}`;
-    else if (status === "complete") document.title = "Session complete · MoonTracker";
+    if (status === "running" && task) document.title = `${fmtCountdown(left)} ${task.title}`;
+    else if (status === "complete") document.title = "Session complete, MoonTracker";
     else document.title = "MoonTracker";
   }, [status, left, task]);
 
