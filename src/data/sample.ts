@@ -147,7 +147,7 @@ export function sampleData(now = new Date()): DataSnapshot {
       prep: "Yesterday: cookie bug repro.\nToday: ship the fix.\nBlocked: bucket policy.",
     }),
     meeting(
-      "Design review — booking flow",
+      "Design review: booking flow",
       at(0, 14),
       45,
       {
@@ -159,7 +159,7 @@ export function sampleData(now = new Date()): DataSnapshot {
     ),
     meeting("1:1 with Sam", at(0, 16, 30), 30, { prep: "Search rate limits: what number feels right?\nTime off in January." }),
     meeting(
-      "Client sync — uploads",
+      "Client sync: uploads",
       at(1, 11),
       30,
       { link: "https://meet.example.com/client-sync", prep: "Status of signed URLs.\nWhat we need from infra." },

@@ -144,7 +144,7 @@ export function WorkLog() {
               <h2 className="text-xl italic">Logged tasks</h2>
               <label className="flex items-center gap-2 text-sm text-muted">
                 Month
-                <select className="field w-auto py-1.5 pr-8" value={month} onChange={(e) => setMonth(e.target.value)}>
+                <select className="field w-auto py-1.5" value={month} onChange={(e) => setMonth(e.target.value)}>
                   {months.map((m) => (
                     <option key={m} value={m}>
                       {m.replace("-", "/")}
