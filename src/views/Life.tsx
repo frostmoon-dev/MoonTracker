@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CaretDown, NotePencil, Plus, Trash, X } from "@phosphor-icons/react";
+import { CaretDown, Plus, Trash, X } from "@phosphor-icons/react";
 import { isDoneToday, useData } from "../data/store";
 import type { Note, Task } from "../data/types";
 import { Checkbox } from "../components/Checkbox";
@@ -14,7 +14,7 @@ import { useNow } from "../lib/useNow";
 export function Life() {
   return (
     <>
-      <ViewHeader title="Life" meta="Off the clock. Errands, admin, and the small routines that hold a day together." />
+      <ViewHeader title="Life" meta="Errands, admin, notes and daily routines." />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
         <motion.div variants={fadeUp}>
           <Routines />
@@ -40,14 +40,13 @@ function Routines() {
   return (
     <section className="card">
       <div className="mb-1 flex items-baseline justify-between">
-        <h2 className="text-xl italic">Soft routines</h2>
+        <h2 className="text-xl italic">Daily routines</h2>
         <button type="button" className="text-xs text-muted hover:text-ink" onClick={() => setEditing((e) => !e)}>
           {editing ? "Done editing" : "Edit"}
         </button>
       </div>
       <p className="mb-4 text-sm text-muted">
-        <span className="tabular">{done}</span> of <span className="tabular">{routines.length}</span> today
-        <span aria-hidden> · </span>resets each morning, no streaks to keep
+        <span className="tabular">{done}</span> of <span className="tabular">{routines.length}</span> done today. Resets every morning.
       </p>
 
       <ul>
@@ -68,7 +67,7 @@ function Routines() {
           ))}
         </AnimatePresence>
       </ul>
-      {routines.length === 0 && !editing && <EmptyNote>No routines yet. Add one gentle habit.</EmptyNote>}
+      {routines.length === 0 && !editing && <EmptyNote>No routines yet.</EmptyNote>}
 
       <AnimatePresence initial={false}>
         {(editing || routines.length === 0) && (
@@ -123,7 +122,7 @@ function Errands() {
       </div>
       <AddInput
         className="field field-pill"
-        placeholder={label === "errand" ? "Pick up, drop off, buy…" : "Pay, book, renew, reply…"}
+        placeholder={label === "errand" ? "New errand" : "New admin task"}
         onAdd={(title) => createTask({ title, area: "life", label })}
       />
       <ul className="mt-3">
@@ -135,7 +134,7 @@ function Errands() {
           ))}
         </AnimatePresence>
       </ul>
-      {items.length === 0 && <EmptyNote>Nothing to run around for.</EmptyNote>}
+      {items.length === 0 && <EmptyNote>No errands.</EmptyNote>}
     </section>
   );
 }
@@ -178,7 +177,7 @@ function Notes() {
           <Plus size={13} /> New note
         </button>
       </div>
-      {notes.length === 0 && <EmptyNote>Somewhere for the things worth keeping.</EmptyNote>}
+      {notes.length === 0 && <EmptyNote>No notes yet.</EmptyNote>}
       <ul className="flex flex-col">
         <AnimatePresence initial={false}>
           {notes.map((n) => (
@@ -197,7 +196,6 @@ function NoteRow({ note, open, onToggle }: { note: Note; open: boolean; onToggle
   return (
     <div className="py-2">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-3 py-1.5 text-left">
-        <NotePencil size={15} weight="light" className="shrink-0 text-muted" />
         <span className="min-w-0 flex-1 truncate text-[15px]">{note.title}</span>
         <span className="tabular text-[11px] text-muted">{fmtAgo(note.updatedAt)}</span>
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3, ease: gentleEase }} className="text-muted">
@@ -215,7 +213,7 @@ function NoteRow({ note, open, onToggle }: { note: Note; open: boolean; onToggle
           >
             <div className="flex flex-col gap-2 pt-2 pb-3 pl-7">
               <AutoInput className="field" value={note.title} allowEmpty={false} onSave={(title) => updateNote(note.id, { title })} aria-label="Note title" />
-              <AutoTextarea value={note.body} onSave={(body) => updateNote(note.id, { body })} minRows={4} placeholder="Write freely…" aria-label="Note" />
+              <AutoTextarea value={note.body} onSave={(body) => updateNote(note.id, { body })} minRows={4} placeholder="Note" aria-label="Note" />
               <div className="flex justify-end">
                 <button type="button" className="pill pill-sm pill-quiet" onClick={() => deleteNote(note.id)}>
                   <Trash size={13} weight="light" /> Delete note

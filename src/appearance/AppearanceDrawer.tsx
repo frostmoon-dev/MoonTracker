@@ -51,7 +51,7 @@ export function AppearanceDrawer({ open, onClose }: { open: boolean; onClose: ()
           options={[
             { value: "palettes", label: "Palettes" },
             { value: "typography", label: "Typography" },
-            { value: "transfer", label: "Import · Export" },
+            { value: "transfer", label: "Import and export" },
           ]}
         />
       </div>
@@ -107,7 +107,7 @@ function PalettesTab() {
       </ul>
       <PaletteEditor key={current.id} base={current} onSave={(name, colors) => {
             savePalette(name, colors);
-            toast(`Saved “${name}”`);
+            toast(`Saved "${name}"`);
           }} />
     </div>
   );
@@ -258,7 +258,7 @@ function TypographyTab() {
                 <span>
                   <span className="block">{t.name}</span>
                   <span className="block text-xs text-muted">
-                    {t.fonts.display} · {t.fonts.body} · {t.fonts.mono}
+                    {t.fonts.display}, {t.fonts.body}, {t.fonts.mono}
                   </span>
                 </span>
               </span>
@@ -297,7 +297,7 @@ function TypographyTab() {
             onClick={async () => {
               if (!parsed.success) return;
               await saveTypography(name.trim(), parsed.data);
-              toast(`Saved “${name.trim()}”`);
+              toast(`Saved "${name.trim()}"`);
               setFonts({ display: "", body: "", mono: "" });
               setName("");
             }}
@@ -347,7 +347,7 @@ function TransferTab() {
   const rows = [
     { key: "palette" as const, label: "Colour palette", detail: palette.name },
     { key: "typography" as const, label: "Font pairing", detail: typography.name },
-    { key: "bundle" as const, label: "Both, as a bundle", detail: `${palette.name} · ${typography.name}` },
+    { key: "bundle" as const, label: "Both, as a bundle", detail: `${palette.name} and ${typography.name}` },
   ];
 
   return (
@@ -397,7 +397,7 @@ function ImportBox() {
     try {
       json = JSON.parse(raw);
     } catch (e) {
-      setErrors([`That isn’t valid JSON. ${e instanceof Error ? e.message : ""}`.trim()]);
+      setErrors([`That is not valid JSON. ${e instanceof Error ? e.message : ""}`.trim()]);
       return;
     }
     const type = (json as { type?: unknown })?.type;
@@ -423,7 +423,7 @@ function ImportBox() {
         await savePalette(doc.palette.name, doc.palette.colors);
         await saveTypography(doc.typography.name, doc.typography.fonts);
       }
-      toast(`Imported “${doc.name}” and applied it`);
+      toast(`Imported "${doc.name}" and applied it`);
     } catch (e) {
       setErrors([e instanceof Error ? e.message : "Import failed"]);
     }
@@ -471,7 +471,7 @@ function ImportBox() {
           className="field tabular mt-2 text-[12px]"
           rows={6}
           spellCheck={false}
-          placeholder={'or paste JSON here\n{\n  "schemaVersion": 1,\n  "type": "palette",\n  …\n}'}
+          placeholder={'or paste JSON here\n{\n  "schemaVersion": 1,\n  "type": "palette",\n  ...\n}'}
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-label="Theme JSON"

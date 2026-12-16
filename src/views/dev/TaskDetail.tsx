@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { BookmarkSimple, Footprints, SunHorizon, Trash, X } from "@phosphor-icons/react";
+import { Trash, X } from "@phosphor-icons/react";
 import { openAnchors, useData } from "../../data/store";
 import { ANCHOR_CAP, DEV_STATUSES, STATUS_LABEL, type Task } from "../../data/types";
 import { Checkbox } from "../../components/Checkbox";
@@ -14,16 +14,16 @@ export function TaskDetail({ task, projects, layoutKey }: { task: Task; projects
 
   return (
     <div className="flex flex-col gap-5">
-      <Field icon={<Footprints size={15} weight="light" />} label="First 2-minute step">
+      <Field label="First 2-minute step">
         <AutoInput
           value={task.firstStep}
           onSave={(firstStep) => updateTask(task.id, { firstStep })}
-          placeholder="The smallest possible way to begin"
+          placeholder="First small step"
           aria-label="First 2-minute step"
         />
       </Field>
 
-      <Field label={`Micro-steps${task.steps.length ? ` · ${task.steps.filter((s) => s.done).length}/${task.steps.length}` : ""}`}>
+      <Field label={`Micro-steps${task.steps.length ? ` (${task.steps.filter((s) => s.done).length}/${task.steps.length})` : ""}`}>
         <ul className="flex flex-col">
           <AnimatePresence initial={false}>
             {task.steps.map((s) => (
@@ -46,12 +46,12 @@ export function TaskDetail({ task, projects, layoutKey }: { task: Task; projects
         <AddInput className="field mt-1.5" placeholder="Add a micro-step" onAdd={(text) => addStep(task.id, text)} />
       </Field>
 
-      <Field icon={<BookmarkSimple size={15} weight="light" />} label="Where I left off">
+      <Field label="Where I left off">
         <AutoTextarea
           value={task.leftOff}
           onSave={(leftOff) => updateTask(task.id, { leftOff })}
           minRows={2}
-          placeholder="Notes for future you: what you were trying, what to check next"
+          placeholder="What you were doing and what to check next"
           aria-label="Where I left off"
         />
       </Field>
@@ -92,7 +92,7 @@ export function TaskDetail({ task, projects, layoutKey }: { task: Task; projects
           title={anchorsFull ? "Today already holds three anchors" : "Make it one of today's anchors"}
           onClick={() => updateTask(task.id, { area: "today" })}
         >
-          <SunHorizon size={13} weight="light" /> Make it a Today anchor
+          Make it a Today anchor
         </button>
         <button type="button" className="pill pill-sm pill-quiet" onClick={() => deleteTask(task.id)}>
           <Trash size={13} weight="light" /> Delete
@@ -102,11 +102,10 @@ export function TaskDetail({ task, projects, layoutKey }: { task: Task; projects
   );
 }
 
-function Field({ label, icon, children }: { label: string; icon?: React.ReactNode; children: React.ReactNode }) {
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <div className="eyebrow mb-2 flex items-center gap-1.5">
-        {icon}
+      <div className="eyebrow mb-2">
         {label}
       </div>
       {children}

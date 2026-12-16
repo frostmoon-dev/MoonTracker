@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Tray } from "@phosphor-icons/react";
 import { useOverlays, toast } from "../data/ui";
 import { useData } from "../data/store";
 import { backdrop, modalPanel } from "../lib/motion";
@@ -51,7 +50,6 @@ export function QuickCapture() {
             className="relative w-full max-w-xl rounded-[var(--radius-modal)] border border-hairline-accent bg-[color-mix(in_srgb,var(--color-surface)_30%,var(--color-canvas))] p-2 shadow-[var(--shadow-lift)]"
           >
             <div className="flex items-center gap-3 px-4 pt-2.5 pb-1">
-              <Tray size={18} weight="light" className="text-accent" />
               <input
                 autoFocus
                 value={text}
@@ -63,15 +61,15 @@ export function QuickCapture() {
                     save();
                   }
                 }}
-                placeholder="A thought, a bug, a reminder…"
+                placeholder="A thought, bug or reminder"
                 className="ghost-input py-2 text-lg placeholder:text-muted/70"
                 aria-label="Capture"
               />
             </div>
             <div className="hairline mx-4 my-1.5" />
             <p className="tabular flex justify-between px-4 pb-2 text-[11px] text-muted">
-              <span>Enter · save to Inbox</span>
-              <span>Esc · close</span>
+              <span>Enter to save to Inbox</span>
+              <span>Esc to close</span>
             </p>
           </motion.div>
         </div>

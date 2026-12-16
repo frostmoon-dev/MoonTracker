@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Token layers — colour and type are deliberately separate files. */
+/* Token layers: colour and type are deliberately separate files. */
 @import "./tokens/colors.css";
 @import "./tokens/fonts.css";
 @import "./tokens/shape.css";
@@ -70,7 +70,7 @@
 }
 
 /* ==================================================================
- * Soft components — cards, pills, inputs.
+ * Soft components: cards, pills, inputs.
  * ================================================================== */
 @layer components {
   .card {
@@ -224,6 +224,7 @@
     color: inherit;
     padding: 0;
     border-radius: 6px;
+    text-overflow: ellipsis;
   }
   .ghost-input:focus-visible {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 14%, transparent);

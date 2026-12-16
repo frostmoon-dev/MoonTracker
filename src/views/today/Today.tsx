@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUUpLeft, Footprints, Timer, ArrowSquareOut } from "@phosphor-icons/react";
+import { ArrowUUpLeft, Timer, ArrowSquareOut } from "@phosphor-icons/react";
 import { anchorsDoneToday, openAnchors, useData } from "../../data/store";
 import { useFocus, useFocusMode } from "../../data/focus";
 import { useNav, useOverlays } from "../../data/ui";
@@ -50,12 +50,12 @@ function TimeAnchor({ now }: { now: Date }) {
   const meetings = useData((s) => s.meetings);
   const { current, upcoming } = nextMeeting(meetings, now);
 
-  let line: React.ReactNode = <span className="text-muted">No meetings ahead. The day is yours.</span>;
+  let line: React.ReactNode = <span className="text-muted">No more meetings today.</span>;
   if (current) {
     line = (
       <>
-        <span className="text-accent">Now</span> · {current.title}{" "}
-        <span className="text-muted">· ends in {fmtUntil(new Date(current.endsAt).getTime() - now.getTime())}</span>
+        <span className="text-accent">Now:</span> {current.title}
+        <span className="text-muted">, ends in {fmtUntil(new Date(current.endsAt).getTime() - now.getTime())}</span>
       </>
     );
   } else if (upcoming) {
@@ -65,8 +65,8 @@ function TimeAnchor({ now }: { now: Date }) {
       <>
         <span className={soon ? "text-accent" : "text-muted"}>
           {sameDay(start, now) ? `In ${fmtUntil(start.getTime() - now.getTime())}` : start.toLocaleDateString(undefined, { weekday: "short" }) + " " + fmtTime(start)}
-        </span>{" "}
-        · {upcoming.title}
+        </span>{": "}
+        {upcoming.title}
       </>
     );
   }
@@ -94,7 +94,7 @@ function Anchors() {
     <section className="card card-focus" aria-labelledby="anchors-title">
       <div className="mb-5 flex items-baseline justify-between">
         <h2 id="anchors-title" className="text-2xl italic">
-          Today’s anchors
+          Today's anchors
         </h2>
         <span className="tabular text-xs text-muted">
           {open.length} of {ANCHOR_CAP}
@@ -121,7 +121,7 @@ function Anchors() {
             />
           </div>
         ) : (
-          <p className="mt-4 text-sm text-muted">Three anchors set. Finish or release one to add another.</p>
+          <p className="mt-4 text-sm text-muted">You have 3 anchors. Finish or release one to add another.</p>
         )}
 
         {doneToday.length > 0 && (
@@ -130,7 +130,7 @@ function Anchors() {
             <span aria-hidden>: </span>
             {doneToday.map((t, i) => (
               <span key={t.id}>
-                {i > 0 && <span aria-hidden> · </span>}
+                {i > 0 && <span aria-hidden>, </span>}
                 <button
                   type="button"
                   className="line-through decoration-hairline hover:text-ink"
@@ -176,7 +176,7 @@ function AnchorRow({ task }: { task: Task }) {
             aria-label="Anchor title"
           />
           <div className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-            <Footprints size={14} weight="light" className="shrink-0" />
+            <span className="shrink-0">Start:</span>
             <AutoInput
               className="ghost-input text-sm"
               value={task.firstStep}
@@ -231,7 +231,7 @@ function CaptureCard() {
   return (
     <section className="card">
       <h2 className="mb-1 text-xl italic">Brain dump</h2>
-      <p className="mb-4 text-sm text-muted">Anything at all. No fields, no sorting yet.</p>
+      <p className="mb-4 text-sm text-muted">Sort it later in the Inbox.</p>
       <AddInput
         className="field field-pill"
         placeholder="Drop it here and press Enter"
@@ -239,7 +239,7 @@ function CaptureCard() {
         maxLength={500}
       />
       <button type="button" onClick={() => go("inbox")} className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
-        <span className="tabular">{inboxCount}</span> waiting in Inbox <ArrowRight size={13} />
+        <span className="tabular">{inboxCount}</span> waiting in Inbox
       </button>
     </section>
   );
@@ -255,9 +255,9 @@ function AgendaCard({ now }: { now: Date }) {
   return (
     <section className="card">
       <div className="mb-4 flex items-baseline justify-between">
-        <h2 className="text-xl italic">Today’s agenda</h2>
+        <h2 className="text-xl italic">Today's agenda</h2>
         <button type="button" className="text-sm text-muted hover:text-ink" onClick={() => go("meetings")}>
-          Week <ArrowRight size={12} className="inline" />
+          See the week
         </button>
       </div>
       {today.length === 0 ? (
@@ -270,8 +270,9 @@ function AgendaCard({ now }: { now: Date }) {
               <li key={m.id}>
                 {i === needleIndex && new Date(m.startsAt) > now && <Needle now={now} />}
                 <div className={`flex items-center gap-3 rounded-[10px] py-2 ${past ? "opacity-50" : ""}`}>
-                  <span className="tabular min-w-[124px] shrink-0 whitespace-nowrap text-xs text-muted">
-                    {fmtTime(new Date(m.startsAt))}–{fmtTime(new Date(m.endsAt))}
+                  <span className="tabular flex min-w-[76px] shrink-0 flex-col whitespace-nowrap text-xs leading-snug text-muted">
+                    <span>{fmtTime(new Date(m.startsAt))}</span>
+                    <span className="opacity-70">to {fmtTime(new Date(m.endsAt))}</span>
                   </span>
                   <button
                     type="button"

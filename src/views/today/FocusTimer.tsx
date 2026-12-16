@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "motion/react";
-import { Check, Pause, Play, Stop, Timer } from "@phosphor-icons/react";
+import { Check, Pause, Play, Stop } from "@phosphor-icons/react";
 import { FOCUS_LENGTHS, useFocus } from "../../data/focus";
 import { useData } from "../../data/store";
 import { fmtCountdown } from "../../lib/time";
@@ -88,7 +88,6 @@ export function FocusPill() {
       animate={{ opacity: 1, y: 0 }}
       className="relative mt-3 flex items-center gap-3 overflow-hidden rounded-full border border-hairline-accent bg-accent-soft py-1 pr-1 pl-4"
     >
-      <Timer size={15} weight="light" className="text-accent" />
       <span className="tabular text-[15px] text-accent" aria-live="off">
         {fmtCountdown(left)}
       </span>
@@ -129,8 +128,8 @@ export function FocusTitle() {
   }, [taskId, task, stop]);
 
   useEffect(() => {
-    if (status === "running" && task) document.title = `${fmtCountdown(left)} · ${task.title}`;
-    else if (status === "complete") document.title = "Session complete · MoonTracker";
+    if (status === "running" && task) document.title = `${fmtCountdown(left)} ${task.title}`;
+    else if (status === "complete") document.title = "Session complete, MoonTracker";
     else document.title = "MoonTracker";
   }, [status, left, task]);
 

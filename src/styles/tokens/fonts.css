@@ -1,9 +1,9 @@
 /* ==================================================================
- * Font token layer — independent of colour.
+ * Font token layer: independent of colour.
  * Default pairing: "Editorial Soft"
- *   display — Fraunces (soft optical axis, gentle italics)
- *   body    — DM Sans
- *   mono    — IBM Plex Mono (tabular numerals)
+ *   display: Fraunces (soft optical axis, gentle italics)
+ *   body   : DM Sans
+ *   mono   : IBM Plex Mono (tabular numerals)
  * The theme engine swaps these three variables on <html>.
  * ================================================================== */
 @theme {

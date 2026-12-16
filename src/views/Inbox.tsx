@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarBlank, Code, Plant, SunHorizon, Trash } from "@phosphor-icons/react";
+import { Trash } from "@phosphor-icons/react";
 import { openAnchors, useData } from "../data/store";
 import { ANCHOR_CAP } from "../data/types";
 import { AddInput, AutoInput } from "../components/AutoText";
@@ -25,7 +25,7 @@ export function Inbox() {
         title="Inbox"
         meta={
           <>
-            <span className="tabular">{items.length}</span> unsorted <span aria-hidden>·</span> one tap sends each where it belongs
+            <span className="tabular">{items.length}</span> unsorted. Send each one to Today, Dev, Life or Meetings.
           </>
         }
       />
@@ -70,16 +70,16 @@ export function Inbox() {
                       title={todayFull ? "Today already holds three anchors" : "Make it a Today anchor"}
                       onClick={() => triage(t.id, "today")}
                     >
-                      <SunHorizon size={13} weight="light" /> Today
+                      Today
                     </button>
                     <button type="button" className="pill pill-sm" onClick={() => triage(t.id, "dev")}>
-                      <Code size={13} weight="light" /> Dev
+                      Dev
                     </button>
                     <button type="button" className="pill pill-sm" onClick={() => triage(t.id, "meetings")}>
-                      <CalendarBlank size={13} weight="light" /> Meetings
+                      Meetings
                     </button>
                     <button type="button" className="pill pill-sm pill-warm" onClick={() => triage(t.id, "life")}>
-                      <Plant size={13} weight="light" /> Life
+                      Life
                     </button>
                     <button type="button" className="icon-btn opacity-60 group-hover:opacity-100" aria-label="Let it go" title="Let it go" onClick={() => deleteTask(t.id)}>
                       <Trash size={15} weight="light" />
