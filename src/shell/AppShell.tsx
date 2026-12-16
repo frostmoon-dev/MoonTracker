@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleNotch } from "@phosphor-icons/react";
 import { useNav, useOverlays } from "../data/ui";
-import { useData } from "../data/store";
 import { useAppearance } from "../appearance/store";
 import { AppearanceDrawer } from "../appearance/AppearanceDrawer";
 import { Dimmable } from "../components/Dimmable";
@@ -21,34 +19,21 @@ const VIEW_COMPONENTS = { today: Today, inbox: Inbox, dev: Dev, meetings: Meetin
 
 export function AppShell() {
   const view = useNav((s) => s.view);
-  const loaded = useData((s) => s.loaded);
   const appearanceOpen = useOverlays((s) => s.appearance);
   const setOverlay = useOverlays((s) => s.set);
 
+  // Paint the saved theme (the boot script already did; this keeps both in step).
   useEffect(() => {
-    useData.getState().load().catch(() => {});
-    useAppearance.getState().load().catch(() => {});
-    // The routines checklist resets each morning, even if the app stayed open.
-    const onVisible = () => {
-      if (document.visibilityState === "visible") useData.getState().refreshRoutinesIfNewDay();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-    const timer = setInterval(() => useData.getState().refreshRoutinesIfNewDay(), 60_000);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisible);
-      clearInterval(timer);
-    };
+    useAppearance.getState().restore();
   }, []);
 
   const View = VIEW_COMPONENTS[view];
 
   return (
     <motion.div
-      key="shell"
       className="flex min-h-dvh"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.3 } }}
       transition={{ duration: 0.6, ease: gentleEase }}
     >
       <Dimmable className="max-md:contents">
@@ -57,11 +42,7 @@ export function AppShell() {
 
       <main className="min-w-0 flex-1 px-6 pt-10 pb-28 sm:px-10 lg:px-14">
         <div className="mx-auto max-w-5xl">
-          {!loaded ? (
-            <div className="grid h-[60vh] place-items-center text-muted">
-              <CircleNotch size={20} weight="light" className="animate-spin" />
-            </div>
-          ) : (
+          {
             <AnimatePresence mode="wait">
               <motion.div
                 key={view}
@@ -73,7 +54,7 @@ export function AppShell() {
                 <View />
               </motion.div>
             </AnimatePresence>
-          )}
+          }
         </div>
       </main>
 

@@ -121,13 +121,12 @@ export function FocusTitle() {
   const taskId = useFocus((s) => s.taskId);
   const task = useData((s) => s.tasks.find((t) => t.id === taskId));
   const stop = useFocus((s) => s.stop);
-  const loaded = useData((s) => s.loaded);
   const left = useRemaining();
 
   // A focus session for a task that no longer exists quietly ends.
   useEffect(() => {
-    if (loaded && taskId && !task) stop();
-  }, [loaded, taskId, task, stop]);
+    if (taskId && !task) stop();
+  }, [taskId, task, stop]);
 
   useEffect(() => {
     if (status === "running" && task) document.title = `${fmtCountdown(left)} · ${task.title}`;
