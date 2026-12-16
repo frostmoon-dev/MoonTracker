@@ -14,8 +14,9 @@ import { Inbox } from "../views/Inbox";
 import { Dev } from "../views/dev/Dev";
 import { Meetings } from "../views/meetings/Meetings";
 import { Life } from "../views/Life";
+import { WorkLog } from "../views/WorkLog";
 
-const VIEW_COMPONENTS = { today: Today, inbox: Inbox, dev: Dev, meetings: Meetings, life: Life };
+const VIEW_COMPONENTS = { today: Today, inbox: Inbox, dev: Dev, meetings: Meetings, worklog: WorkLog, life: Life };
 
 export function AppShell() {
   const view = useNav((s) => s.view);

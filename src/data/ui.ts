@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 /* ---------- Navigation (mirrored to the URL hash) ---------- */
 
-export const VIEWS = ["today", "inbox", "dev", "meetings", "life"] as const;
+export const VIEWS = ["today", "inbox", "dev", "meetings", "worklog", "life"] as const;
 export type View = (typeof VIEWS)[number];
 
 const fromHash = (): View => {
