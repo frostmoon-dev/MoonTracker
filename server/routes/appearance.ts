@@ -1,6 +1,7 @@
 import { Hono } from "hono";
+import { z } from "zod";
 import { eq } from "drizzle-orm";
-import { db, schema } from "../db/client.ts";
+import { getDb, schema } from "../db/client.js";
 import {
   BUILTIN_PALETTE_ID,
   BUILTIN_TYPOGRAPHY,
@@ -14,12 +15,16 @@ import {
   type AppearanceState,
   type StoredPalette,
   type StoredTypography,
-} from "../../shared/theme.ts";
+} from "../../shared/theme.js";
+import { newId, parseBody } from "./util.js";
 
 const ACTIVE_KEY = "appearance.active";
+const name = z.string().trim().min(1).max(48);
+const savePalette = z.object({ name, colors: paletteColorsSchema, activate: z.boolean().default(true) });
+const saveTypography = z.object({ name, fonts: typographyFontsSchema, activate: z.boolean().default(true) });
 
-function listPalettes(): StoredPalette[] {
-  const custom = db.select().from(schema.palettes).all();
+async function listPalettes(): Promise<StoredPalette[]> {
+  const custom = await getDb().select().from(schema.palettes).orderBy(schema.palettes.createdAt);
   return [
     { ...MIDNIGHT_STATIONERY, id: BUILTIN_PALETTE_ID, builtin: true },
     ...custom.flatMap((row) => {
@@ -30,8 +35,8 @@ function listPalettes(): StoredPalette[] {
   ];
 }
 
-function listTypographies(): StoredTypography[] {
-  const custom = db.select().from(schema.typographies).all();
+async function listTypographies(): Promise<StoredTypography[]> {
+  const custom = await getDb().select().from(schema.typographies).orderBy(schema.typographies.createdAt);
   return [
     ...BUILTIN_TYPOGRAPHY.map((t) => ({ ...t, id: builtinTypographyId(t), builtin: true })),
     ...custom.flatMap((row) => {
@@ -42,39 +47,62 @@ function listTypographies(): StoredTypography[] {
   ];
 }
 
-function readActive(palettes: StoredPalette[], typographies: StoredTypography[]) {
-  const row = db.select().from(schema.settings).where(eq(schema.settings.key, ACTIVE_KEY)).get();
+async function state(): Promise<AppearanceState> {
+  const [palettes, typographies] = await Promise.all([listPalettes(), listTypographies()]);
+  const row = await getDb().select().from(schema.settings).where(eq(schema.settings.key, ACTIVE_KEY)).get();
   const parsed = activeSelectionSchema.safeParse(row?.value ?? {});
   const stored = parsed.success ? parsed.data : {};
   // Fall back to defaults if a saved preset was deleted.
   const paletteId = palettes.some((p) => p.id === stored.paletteId) ? stored.paletteId! : BUILTIN_PALETTE_ID;
-  const typographyId = typographies.some((t) => t.id === stored.typographyId)
-    ? stored.typographyId!
-    : DEFAULT_TYPOGRAPHY_ID;
-  return { paletteId, typographyId };
+  const typographyId = typographies.some((t) => t.id === stored.typographyId) ? stored.typographyId! : DEFAULT_TYPOGRAPHY_ID;
+  return { palettes, typographies, active: { paletteId, typographyId } };
 }
 
-function state(): AppearanceState {
-  const palettes = listPalettes();
-  const typographies = listTypographies();
-  return { palettes, typographies, active: readActive(palettes, typographies) };
+async function setActive(next: { paletteId?: string; typographyId?: string }) {
+  const current = (await state()).active;
+  const value = { ...current, ...next };
+  await getDb()
+    .insert(schema.settings)
+    .values({ key: ACTIVE_KEY, value, updatedAt: new Date() })
+    .onConflictDoUpdate({ target: schema.settings.key, set: { value, updatedAt: new Date() } });
 }
 
 export const appearance = new Hono()
-  .get("/", (c) => c.json(state()))
+  .get("/", async (c) => c.json(await state()))
   .put("/active", async (c) => {
-    const body = activeSelectionSchema.safeParse(await c.req.json().catch(() => null));
-    if (!body.success) return c.json({ error: "Invalid selection", issues: body.error.issues }, 400);
-
-    const current = state();
-    const next = { ...current.active, ...body.data };
-    if (!current.palettes.some((p) => p.id === next.paletteId)) return c.json({ error: "Unknown palette" }, 404);
-    if (!current.typographies.some((t) => t.id === next.typographyId)) return c.json({ error: "Unknown font pairing" }, 404);
-
-    db.insert(schema.settings)
-      .values({ key: ACTIVE_KEY, value: next, updatedAt: new Date() })
-      .onConflictDoUpdate({ target: schema.settings.key, set: { value: next, updatedAt: new Date() } })
-      .run();
-
-    return c.json(state());
+    const body = await parseBody(c, activeSelectionSchema);
+    if (!body.ok) return body.res;
+    const current = await state();
+    if (body.data.paletteId && !current.palettes.some((p) => p.id === body.data.paletteId)) {
+      return c.json({ error: "Unknown palette" }, 404);
+    }
+    if (body.data.typographyId && !current.typographies.some((t) => t.id === body.data.typographyId)) {
+      return c.json({ error: "Unknown font pairing" }, 404);
+    }
+    await setActive(body.data);
+    return c.json(await state());
+  })
+  .post("/palettes", async (c) => {
+    const body = await parseBody(c, savePalette);
+    if (!body.ok) return body.res;
+    const id = newId();
+    await getDb().insert(schema.palettes).values({ id, name: body.data.name, colors: body.data.colors });
+    if (body.data.activate) await setActive({ paletteId: id });
+    return c.json(await state(), 201);
+  })
+  .delete("/palettes/:id", async (c) => {
+    await getDb().delete(schema.palettes).where(eq(schema.palettes.id, c.req.param("id")));
+    return c.json(await state());
+  })
+  .post("/typographies", async (c) => {
+    const body = await parseBody(c, saveTypography);
+    if (!body.ok) return body.res;
+    const id = newId();
+    await getDb().insert(schema.typographies).values({ id, name: body.data.name, fonts: body.data.fonts });
+    if (body.data.activate) await setActive({ typographyId: id });
+    return c.json(await state(), 201);
+  })
+  .delete("/typographies/:id", async (c) => {
+    await getDb().delete(schema.typographies).where(eq(schema.typographies.id, c.req.param("id")));
+    return c.json(await state());
   });
