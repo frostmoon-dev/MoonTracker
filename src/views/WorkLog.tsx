@@ -105,16 +105,16 @@ export function WorkLog() {
           </>
         }
         actions={
-          <>
-            <button type="button" className="pill pill-primary" onClick={onExport} disabled={busy}>
+          <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
+            <button type="button" className="pill pill-primary justify-center" onClick={onExport} disabled={busy}>
               <FileArrowDown size={16} weight="light" />
-              {busy ? "Building…" : "Export Excel"}
+              {busy ? "Building…" : "Export"}
             </button>
-            <button type="button" className="pill" onClick={onCopy}>
+            <button type="button" className="pill justify-center" onClick={onCopy}>
               <Copy size={16} weight="light" />
               Copy rows
             </button>
-            <button type="button" className="pill pill-quiet" onClick={() => fileIn.current?.click()}>
+            <button type="button" className="pill justify-center" onClick={() => fileIn.current?.click()}>
               <FileArrowUp size={16} weight="light" />
               Import
             </button>
@@ -129,7 +129,7 @@ export function WorkLog() {
                 e.target.value = "";
               }}
             />
-          </>
+          </div>
         }
       />
 
@@ -140,11 +140,11 @@ export function WorkLog() {
         </motion.div>
         <motion.div variants={fadeUp} className="min-w-0">
           <section className="card">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl italic">Logged tasks</h2>
               <label className="flex items-center gap-2 text-sm text-muted">
                 Month
-                <select className="field w-auto py-1.5" value={month} onChange={(e) => setMonth(e.target.value)}>
+                <select className="field w-auto py-1.5 pr-8" value={month} onChange={(e) => setMonth(e.target.value)}>
                   {months.map((m) => (
                     <option key={m} value={m}>
                       {m.replace("-", "/")}
@@ -226,7 +226,7 @@ function EntryForm({ editing, onDone }: { editing: WorkEntry | null; onDone: () 
     <section className={`card${editing ? " card-focus" : ""}`}>
       <h2 className="mb-4 text-xl italic">{editing ? "Edit task" : "Add task"}</h2>
       <form
-        className="flex flex-col gap-3.5"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           save();
@@ -251,7 +251,7 @@ function EntryForm({ editing, onDone }: { editing: WorkEntry | null; onDone: () 
             />
           </Field>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mt-0.5 flex flex-wrap gap-2">
           {QUICK.map((h) => (
             <button key={h} type="button" className="pill pill-sm" onClick={() => setHours(String(h))}>
               {h}
@@ -263,7 +263,7 @@ function EntryForm({ editing, onDone }: { editing: WorkEntry | null; onDone: () 
             </button>
           )}
         </div>
-        <p id="hours-hint" className="-mt-1 text-xs text-muted">
+        <p id="hours-hint" className="-mt-1.5 text-xs leading-relaxed text-muted">
           {status.req === 0
             ? `${dow(date)}: weekend, no target. Logged ${fmtH(logged)}.`
             : `${dow(date)}: ${fmtH(logged)} of ${fmtH(status.req)} logged${rest ? `, ${fmtH(rest)} to go` : ""}.`}{" "}
@@ -298,7 +298,7 @@ function EntryForm({ editing, onDone }: { editing: WorkEntry | null; onDone: () 
         <Field label="Research and task result">
           <textarea className="field" rows={2} value={result} onChange={(e) => setResult(e.target.value)} />
         </Field>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="mt-1 flex flex-wrap items-center gap-2">
           <button type="submit" className="pill pill-primary">
             {editing ? "Save changes" : "Add task"}
           </button>
@@ -344,7 +344,7 @@ function Settings() {
             transition={{ duration: 0.35, ease: gentleEase }}
             className="overflow-hidden"
           >
-            <div className="flex flex-col gap-3.5 pt-4">
+            <div className="flex flex-col gap-4 pt-4">
               <Field label="Worker full name (as on the official sheet)">
                 <input className="field" value={profile.worker} onChange={(e) => setProfile({ worker: e.target.value })} />
               </Field>
@@ -411,8 +411,9 @@ function DayList({
         const s = dayStatus(entries, d, required);
         const rows = entries.filter((e) => e.date === d);
         return (
-          <div key={d} className="border-t border-hairline py-3 first:border-t-0">
-            <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <div key={d} className="border-t border-hairline py-4 first:border-t-0 first:pt-1 last:pb-0">
+            <div className="mb-2 flex items-center gap-3">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
               <span className="font-medium">{prettyDate(d)}</span>
               <span className="text-sm text-muted">{dow(d)}</span>
               <span className={`text-xs ${s.cls === "short" ? "text-accent" : "text-muted"}`}>
@@ -433,30 +434,31 @@ function DayList({
                   Top up
                 </button>
               )}
-              <span className="tabular ml-auto font-medium">{fmtH(s.total)}</span>
+              </div>
+              <span className="tabular mr-[72px] shrink-0 w-10 text-right font-medium">{fmtH(s.total)}</span>
             </div>
-            <ul>
+            <ul className="-mx-2 flex flex-col gap-0.5">
               <AnimatePresence initial={false}>
                 {rows.map((e) => (
                   <motion.li
                     key={e.id}
                     layout
                     {...listItem}
-                    className={`group flex items-start gap-3 rounded-xl px-2 py-2 ${e.id === editingId ? "bg-plush-hover" : ""}`}
+                    className={`group flex items-start gap-2.5 rounded-xl px-2 py-2.5 ${e.id === editingId ? "bg-plush-hover" : ""}`}
                   >
-                    <span className="w-5 shrink-0 text-muted" title={CATEGORIES[e.cat]}>
+                    <span className="w-5 shrink-0 pt-px text-center text-muted" title={CATEGORIES[e.cat]}>
                       {CATEGORIES[e.cat]?.[0]}
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[15px] leading-snug">{e.detail}</p>
                       {e.result && <p className="mt-0.5 text-sm text-muted">{e.result}</p>}
-                      <p className="mt-1 text-xs text-muted">
+                      <p className="mt-1.5 text-xs text-muted">
                         {e.requester}
                         {e.dev && ` · #${e.dev}`}
                       </p>
                     </div>
-                    <span className={`tabular w-12 shrink-0 text-right ${e.hours ? "" : "text-accent"}`}>{fmtH(e.hours)}</span>
-                    <div className="flex shrink-0">
+                    <span className={`tabular w-10 shrink-0 pt-px text-right ${e.hours ? "" : "text-accent"}`}>{fmtH(e.hours)}</span>
+                    <div className="-my-1 flex shrink-0 gap-0.5">
                       <button type="button" className="icon-btn" aria-label="Edit task" onClick={() => onEdit(e)}>
                         <PencilSimple size={14} weight="light" />
                       </button>
