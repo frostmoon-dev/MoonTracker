@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUUpLeft, Footprints, Timer, ArrowSquareOut } from "@phosphor-icons/react";
+import { ArrowUUpLeft, Timer, ArrowSquareOut } from "@phosphor-icons/react";
 import { anchorsDoneToday, openAnchors, useData } from "../../data/store";
 import { useFocus, useFocusMode } from "../../data/focus";
 import { useNav, useOverlays } from "../../data/ui";
@@ -176,7 +176,7 @@ function AnchorRow({ task }: { task: Task }) {
             aria-label="Anchor title"
           />
           <div className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-            <Footprints size={14} weight="light" className="shrink-0" />
+            <span className="shrink-0">Start:</span>
             <AutoInput
               className="ghost-input text-sm"
               value={task.firstStep}
@@ -239,7 +239,7 @@ function CaptureCard() {
         maxLength={500}
       />
       <button type="button" onClick={() => go("inbox")} className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
-        <span className="tabular">{inboxCount}</span> waiting in Inbox <ArrowRight size={13} />
+        <span className="tabular">{inboxCount}</span> waiting in Inbox
       </button>
     </section>
   );
@@ -257,7 +257,7 @@ function AgendaCard({ now }: { now: Date }) {
       <div className="mb-4 flex items-baseline justify-between">
         <h2 className="text-xl italic">Today's agenda</h2>
         <button type="button" className="text-sm text-muted hover:text-ink" onClick={() => go("meetings")}>
-          Week <ArrowRight size={12} className="inline" />
+          See the week
         </button>
       </div>
       {today.length === 0 ? (
@@ -270,8 +270,9 @@ function AgendaCard({ now }: { now: Date }) {
               <li key={m.id}>
                 {i === needleIndex && new Date(m.startsAt) > now && <Needle now={now} />}
                 <div className={`flex items-center gap-3 rounded-[10px] py-2 ${past ? "opacity-50" : ""}`}>
-                  <span className="tabular min-w-[124px] shrink-0 whitespace-nowrap text-xs text-muted">
-                    {fmtTime(new Date(m.startsAt))} to {fmtTime(new Date(m.endsAt))}
+                  <span className="tabular flex min-w-[76px] shrink-0 flex-col whitespace-nowrap text-xs leading-snug text-muted">
+                    <span>{fmtTime(new Date(m.startsAt))}</span>
+                    <span className="opacity-70">to {fmtTime(new Date(m.endsAt))}</span>
                   </span>
                   <button
                     type="button"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CaretRight, Footprints, Kanban, ListBullets } from "@phosphor-icons/react";
+import { CaretRight } from "@phosphor-icons/react";
 import { useData } from "../../data/store";
 import { STATUS_LABEL, type DevStatus, type Task } from "../../data/types";
 import { Checkbox } from "../../components/Checkbox";
@@ -63,8 +63,8 @@ export function Dev() {
             value={mode}
             onChange={changeMode}
             options={[
-              { value: "list", label: <><ListBullets size={14} weight="light" /> List</> },
-              { value: "board", label: <><Kanban size={14} weight="light" /> Board</> },
+              { value: "list", label: "List" },
+              { value: "board", label: "Board" },
             ]}
           />
         }
@@ -106,7 +106,7 @@ export function Dev() {
         />
         {mode === "list" && (
           <button type="button" className="pill pill-sm pill-quiet ml-auto" onClick={() => setShowDone((v) => !v)}>
-            {showDone ? "Hide done" : `Show done (${visible.filter((t) => t.doneAt).length}`}
+            {showDone ? "Hide done" : `Show done (${visible.filter((t) => t.doneAt).length})`}
           </button>
         )}
       </motion.div>
@@ -195,8 +195,8 @@ function TaskRow({ task, projects }: { task: Task; projects: string[] }) {
             <span className={`text-[15px] ${done ? "text-muted line-through decoration-hairline" : ""}`}>{task.title}</span>
           </span>
           {!open && task.firstStep && !done && (
-            <span className="mt-1 flex items-center gap-1.5 text-[13px] text-muted">
-              <Footprints size={13} weight="light" /> {task.firstStep}
+            <span className="mt-1 block text-[13px] text-muted">
+              First step: {task.firstStep}
             </span>
           )}
         </button>

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Tray } from "@phosphor-icons/react";
 import { useOverlays, toast } from "../data/ui";
 import { useData } from "../data/store";
 import { backdrop, modalPanel } from "../lib/motion";
@@ -51,7 +50,6 @@ export function QuickCapture() {
             className="relative w-full max-w-xl rounded-[var(--radius-modal)] border border-hairline-accent bg-[color-mix(in_srgb,var(--color-surface)_30%,var(--color-canvas))] p-2 shadow-[var(--shadow-lift)]"
           >
             <div className="flex items-center gap-3 px-4 pt-2.5 pb-1">
-              <Tray size={18} weight="light" className="text-accent" />
               <input
                 autoFocus
                 value={text}

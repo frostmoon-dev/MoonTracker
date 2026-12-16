@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CaretDown, NotePencil, Plus, Trash, X } from "@phosphor-icons/react";
+import { CaretDown, Plus, Trash, X } from "@phosphor-icons/react";
 import { isDoneToday, useData } from "../data/store";
 import type { Note, Task } from "../data/types";
 import { Checkbox } from "../components/Checkbox";
@@ -196,7 +196,6 @@ function NoteRow({ note, open, onToggle }: { note: Note; open: boolean; onToggle
   return (
     <div className="py-2">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-3 py-1.5 text-left">
-        <NotePencil size={15} weight="light" className="shrink-0 text-muted" />
         <span className="min-w-0 flex-1 truncate text-[15px]">{note.title}</span>
         <span className="tabular text-[11px] text-muted">{fmtAgo(note.updatedAt)}</span>
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3, ease: gentleEase }} className="text-muted">

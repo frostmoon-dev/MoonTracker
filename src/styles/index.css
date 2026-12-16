@@ -224,6 +224,7 @@
     color: inherit;
     padding: 0;
     border-radius: 6px;
+    text-overflow: ellipsis;
   }
   .ghost-input:focus-visible {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 14%, transparent);

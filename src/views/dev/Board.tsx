@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Footprints } from "@phosphor-icons/react";
 import { useData } from "../../data/store";
 import { DEV_STATUSES, STATUS_LABEL, type DevStatus, type Task } from "../../data/types";
 import { Drawer } from "../../components/Drawer";
@@ -75,8 +74,8 @@ export function Board({ tasks, projects }: { tasks: Task[]; projects: string[] }
                         </div>
                         <p className={`text-[14px] leading-snug ${t.doneAt ? "text-muted line-through decoration-hairline" : ""}`}>{t.title}</p>
                         {t.firstStep && !t.doneAt && (
-                          <p className="mt-2 flex items-start gap-1.5 text-xs text-muted">
-                            <Footprints size={12} weight="light" className="mt-0.5 shrink-0" /> {t.firstStep}
+                          <p className="mt-2 text-xs text-muted">
+                            First step: {t.firstStep}
                           </p>
                         )}
                         {t.project && <span className="pill pill-sm mt-2.5 text-[11px] text-muted">{t.project}</span>}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowSquareOut, CaretLeft, CaretRight, ListChecks, Plus } from "@phosphor-icons/react";
+import { ArrowSquareOut, CaretLeft, CaretRight, Plus } from "@phosphor-icons/react";
 import { useData } from "../../data/store";
 import { useOverlays } from "../../data/ui";
 import type { Meeting } from "../../data/types";
@@ -142,8 +142,9 @@ function MeetingRow({ meeting: m, now, onOpen }: { meeting: Meeting; now: Date; 
         live ? "bg-accent-soft" : ""
       }`}
     >
-      <span className="tabular min-w-[150px] shrink-0 whitespace-nowrap text-[13px] text-muted">
-        {fmtTime(start)} to {fmtTime(end)}
+      <span className="tabular flex min-w-[84px] shrink-0 flex-col whitespace-nowrap text-[13px] leading-snug text-muted">
+        <span>{fmtTime(start)}</span>
+        <span className="opacity-70">to {fmtTime(end)}</span>
       </span>
       {live && <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-label="Happening now" />}
       <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left">
@@ -151,8 +152,8 @@ function MeetingRow({ meeting: m, now, onOpen }: { meeting: Meeting; now: Date; 
         {m.prep && <span className="block truncate text-[13px] text-muted">{m.prep.split("\n")[0]}</span>}
       </button>
       {openActions > 0 && (
-        <span className="tabular flex items-center gap-1 text-[11px] text-muted" title="Open action items">
-          <ListChecks size={13} weight="light" /> {openActions}
+        <span className="tabular text-[11px] text-muted">
+          {openActions} to do
         </span>
       )}
       {m.link && !past && (
