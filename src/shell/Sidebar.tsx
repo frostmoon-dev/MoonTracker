@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import {
   CalendarBlank,
+  ClipboardText,
   Code,
   Moon,
   Plant,
@@ -18,6 +19,7 @@ const NAV: { view: View; label: string; icon: Icon }[] = [
   { view: "inbox", label: "Inbox", icon: Tray },
   { view: "dev", label: "Dev", icon: Code },
   { view: "meetings", label: "Meetings", icon: CalendarBlank },
+  { view: "worklog", label: "Work log", icon: ClipboardText },
   { view: "life", label: "Life", icon: Plant },
 ];
 
